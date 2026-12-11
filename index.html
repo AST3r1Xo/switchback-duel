@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182d30">
+  <title>Switchback Duel — One lap. All in.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/race.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/game.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="wordmark" href="./index.html" aria-label="Switchback Duel home"><span class="brand-mark">↱</span> SWITCHBACK<span class="light">/DUEL</span></a>
+      <span class="edition"><i></i> OFFLINE ARCADE <span>001</span></span>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">TWO DRIVERS. ONE KEYBOARD.</p><h1 id="title">One lap. <em>All in.</em></h1></div>
+      <p class="race-note">Take the corners. Clear every checkpoint.<br>First across the line takes it all.</p>
+    </section>
+    <section class="race" aria-label="Local two-player race">
+      <div class="scoreboard">
+        <div class="driver"><span class="driver-number coral">01</span><div><h2>Player 1 <span>W A S D</span></h2><p id="p1-progress">0 / 3 CHECKPOINTS</p></div></div>
+        <div class="clock"><span id="race-status" role="status">READY TO RACE</span><strong id="timer">00:00.00</strong></div>
+        <div class="driver player-two"><span class="driver-number teal">02</span><div><h2>Player 2 <span>↑ ← ↓ →</span></h2><p id="p2-progress">0 / 3 CHECKPOINTS</p></div></div>
+      </div>
+      <div class="track-wrap">
+        <canvas id="track" width="1200" height="700" aria-label="Overhead circuit. Player 1 uses WASD; Player 2 uses arrow keys. Drive clockwise through three checkpoints, then cross the finish line.">This game requires a browser with Canvas 2D support.</canvas>
+        <div class="race-overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow" id="overlay-kicker">THE GRID IS YOURS</p>
+            <h2 id="overlay-title">Settle it on the track.</h2>
+            <p id="overlay-description">One clockwise lap. Three checkpoints. No second chances.</p>
+            <button id="start-button" type="button">Start race <span>↗</span></button>
+          </div>
+        </div>
+        <div id="countdown" class="countdown" aria-live="assertive" hidden></div>
+      </div>
+      <div class="track-footer"><span><b>↻</b> CLOCKWISE CIRCUIT <span class="separator">/</span> 1 LAP</span><button type="button" class="restart" id="restart-button">↻ &nbsp; Restart</button></div>
+    </section>
+    <footer class="instructions"><p><span class="key">W / ↑</span> Accelerate <span class="key">S / ↓</span> Brake / reverse <span class="key">A D / ← →</span> Steer</p><p>LOCAL MULTIPLAYER <span>•</span> NO DOWNLOADS. NO DISTRACTIONS.</p></footer>
+    <p class="keyboard-note">Two players need a physical keyboard. Click Start race, then use your keys.</p>
+  </main>
+</body>
+</html>
